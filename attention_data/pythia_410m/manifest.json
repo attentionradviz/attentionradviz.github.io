@@ -1,0 +1,202 @@
+{
+  "simple": {
+    "text": "The cat sat on the mat",
+    "n_tokens": 6,
+    "file": "simple.json"
+  },
+  "noun_phrases": {
+    "text": "The large cat sat on the small mat",
+    "n_tokens": 8,
+    "file": "noun_phrases.json"
+  },
+  "coreference": {
+    "text": "John told Mary that he would help her tomorrow",
+    "n_tokens": 9,
+    "file": "coreference.json"
+  },
+  "coref_ambiguous": {
+    "text": "Sarah called Emily after she finished work",
+    "n_tokens": 7,
+    "file": "coref_ambiguous.json"
+  },
+  "coref_control_sarah": {
+    "text": "Sarah called Emily after Sarah finished work",
+    "n_tokens": 7,
+    "file": "coref_control_sarah.json"
+  },
+  "coref_control_emily": {
+    "text": "Sarah called Emily after Emily finished work",
+    "n_tokens": 7,
+    "file": "coref_control_emily.json"
+  },
+  "coref_ambiguous_male": {
+    "text": "Tom called Dan after he finished work",
+    "n_tokens": 7,
+    "file": "coref_ambiguous_male.json"
+  },
+  "coref_control_tom": {
+    "text": "Tom called Dan after Tom finished work",
+    "n_tokens": 7,
+    "file": "coref_control_tom.json"
+  },
+  "coref_control_dan": {
+    "text": "Tom called Dan after Dan finished work",
+    "n_tokens": 7,
+    "file": "coref_control_dan.json"
+  },
+  "coref_coach": {
+    "text": "The coach told the player that he was exhausted",
+    "n_tokens": 9,
+    "file": "coref_coach.json"
+  },
+  "induction": {
+    "text": "The cat sat on the mat and the cat sat on the rug",
+    "n_tokens": 13,
+    "file": "induction.json"
+  },
+  "repeated_entity": {
+    "text": "John went to the store and John bought some milk",
+    "n_tokens": 10,
+    "file": "repeated_entity.json"
+  },
+  "garden_path": {
+    "text": "The horse raced past the barn fell down",
+    "n_tokens": 8,
+    "file": "garden_path.json"
+  },
+  "garden_path_deer": {
+    "text": "While the man hunted the deer ran into the woods",
+    "n_tokens": 10,
+    "file": "garden_path_deer.json"
+  },
+  "agreement": {
+    "text": "The keys to the cabinet are on the table",
+    "n_tokens": 9,
+    "file": "agreement.json"
+  },
+  "relative_clause": {
+    "text": "The dog that chased the cat ran quickly away",
+    "n_tokens": 9,
+    "file": "relative_clause.json"
+  },
+  "subordinate": {
+    "text": "Although the weather was terrible the team played well",
+    "n_tokens": 9,
+    "file": "subordinate.json"
+  },
+  "long_range": {
+    "text": "The scientist who interviewed the artist said that she admired the painting",
+    "n_tokens": 12,
+    "file": "long_range.json"
+  },
+  "winograd_large": {
+    "text": "The trophy does not fit in the suitcase because it is too large",
+    "n_tokens": 13,
+    "file": "winograd_large.json"
+  },
+  "winograd_small": {
+    "text": "The trophy does not fit in the suitcase because it is too small",
+    "n_tokens": 13,
+    "file": "winograd_small.json"
+  },
+  "semantic_roles": {
+    "text": "The chef carefully sliced the bread with a sharp knife",
+    "n_tokens": 10,
+    "file": "semantic_roles.json"
+  },
+  "negation": {
+    "text": "The student did not finish the difficult homework assignment",
+    "n_tokens": 9,
+    "file": "negation.json"
+  },
+  "conjunction": {
+    "text": "The boy ate an apple and the girl drank some juice",
+    "n_tokens": 11,
+    "file": "conjunction.json"
+  },
+  "long_coref_narrative": {
+    "text": "When John finished the report, he gave it to Mary so that she could review the numbers before the meeting tomorrow",
+    "n_tokens": 22,
+    "file": "long_coref_narrative.json"
+  },
+  "long_np_list": {
+    "text": "The chef bought fresh tomatoes, ripe peaches, green beans, and warm bread from the small market near the river this morning",
+    "n_tokens": 25,
+    "file": "long_np_list.json"
+  },
+  "long_repeated_entity": {
+    "text": "The soldier protected the king, and the king rewarded the soldier, so the soldier loyally served the king forever",
+    "n_tokens": 23,
+    "file": "long_repeated_entity.json"
+  },
+  "long_multi_clause": {
+    "text": "Although the storm had damaged the old bridge, the engineers decided that the workers could repair it before traffic returned",
+    "n_tokens": 21,
+    "file": "long_multi_clause.json"
+  },
+  "long_coref_clean": {
+    "text": "Mary handed the old book to John in the library because he had promised her that the ancient story was worth reading",
+    "n_tokens": 22,
+    "file": "long_coref_clean.json"
+  },
+  "long_two_groups": {
+    "text": "The first team always wore red shirts and blue hats while the second team usually wore green shirts and yellow hats",
+    "n_tokens": 21,
+    "file": "long_two_groups.json"
+  },
+  "long_list_items": {
+    "text": "She carefully packed apples, oranges, bananas, grapes, and lemons into the basket before walking to the market downtown",
+    "n_tokens": 25,
+    "file": "long_list_items.json"
+  },
+  "long_narrative": {
+    "text": "After the long and difficult meeting finally ended, the tired manager quietly thanked the new employee and told the whole team that everyone had done truly excellent work",
+    "n_tokens": 29,
+    "file": "long_narrative.json"
+  },
+  "long_semantic_roles": {
+    "text": "The angry customer loudly complained to the calm manager about the cold food and the very slow service yesterday afternoon",
+    "n_tokens": 20,
+    "file": "long_semantic_roles.json"
+  },
+  "switch_poss_his": {
+    "text": "John lent Mary his notebook before the difficult chemistry exam on Friday",
+    "n_tokens": 12,
+    "file": "switch_poss_his.json"
+  },
+  "switch_poss_her": {
+    "text": "John lent Mary her notebook before the difficult chemistry exam on Friday",
+    "n_tokens": 12,
+    "file": "switch_poss_her.json"
+  },
+  "switch_subj_she": {
+    "text": "Sarah thanked David warmly because she had finally finished the hard project",
+    "n_tokens": 13,
+    "file": "switch_subj_she.json"
+  },
+  "switch_subj_he": {
+    "text": "Sarah thanked David warmly because he had finally finished the hard project",
+    "n_tokens": 13,
+    "file": "switch_subj_he.json"
+  },
+  "switch_wino_big": {
+    "text": "The trophy did not fit into the brown suitcase because it was too big",
+    "n_tokens": 14,
+    "file": "switch_wino_big.json"
+  },
+  "switch_wino_small": {
+    "text": "The trophy did not fit into the brown suitcase because it was too small",
+    "n_tokens": 14,
+    "file": "switch_wino_small.json"
+  },
+  "switch_council_feared": {
+    "text": "The city councilmen refused the angry demonstrators a permit because they feared violence",
+    "n_tokens": 15,
+    "file": "switch_council_feared.json"
+  },
+  "switch_council_advocated": {
+    "text": "The city councilmen refused the angry demonstrators a permit because they advocated violence",
+    "n_tokens": 15,
+    "file": "switch_council_advocated.json"
+  }
+}

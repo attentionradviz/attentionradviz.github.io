@@ -1,0 +1,56 @@
+import{r as b,j as e,c as I,R as L}from"./delaunay-c724a961.js";import{u as R,A as D,T as P}from"./AttentionBipartite-ff8a3d47.js";import{a as H,c as _,T as M,A as $}from"./attention-6af0b56e.js";import{S as B,M as V}from"./sun-490c2f30.js";function N(n){return Array.from({length:n},(h,c)=>{const d=2*Math.PI*c/n-Math.PI/2;return{x:Math.cos(d),y:Math.sin(d)}})}function W(n,h,c,d){return!n.length||c.length!==d?[]:n.map(m=>m[h].map(g=>{let f=0,t=0,l=0;for(let a=0;a<d;a++)f+=g[a]*c[a].x,t+=g[a]*c[a].y,l+=g[a];return l===0&&(l=1),{x:f/l,y:t/l}}))}function z(n,h,c){return n.map(d=>{const m=d[h],x=d[c],g=m.x-x.x,f=m.y-x.y;return Math.sqrt(g*g+f*f)})}const A=[{id:"intro",title:"The Problem with Static Attention Views",body:`Existing tools like BertViz show attention patterns at a single layer: who attends to whom.
+But transformers process information across many layers. A pronoun might not "find" its antecedent
+until layer 16. A garden-path sentence might reorganize its parse at layer 10. These cross-layer
+dynamics are invisible in static heatmaps.
+
+**Our approach:** project each token into a 2D radial space using its attention weights, then
+trace how that position evolves across all layers. The result is a trajectory that reveals
+convergence, divergence, and phase transitions.`,sentence:"coreference",head:7,layer:0,trails:!0,pinnedTokens:[],showHeatmap:!0},{id:"coref-resolved",title:"Case 1: Coreference Resolution",body:`In "John told Mary that he would help her tomorrow," we expect the model to resolve
+**he → John** and **her → Mary** across layers.
+
+Pin "he" and "John" to see their trajectories. In early layers they may be far apart. By later
+layers, coreference heads pull them into the same neighborhood — they converge.
+
+This convergence pattern is the signature of successful coreference resolution, and it's
+**invisible in a single-layer heatmap**.`,sentence:"coreference",head:7,layer:23,trails:!0,pinnedTokens:[4,0],showConvergence:!0,convergenceTokens:[4,0],convergenceLabel:"he → John"},{id:"coref-ambiguous",title:"Case 2: Ambiguity Stays Unresolved",body:`Now consider "Sarah called Emily after **she** finished work." Both Sarah and Emily are
+female — the pronoun is genuinely ambiguous.
+
+Watch the trajectory of "she": instead of converging cleanly toward one candidate, it remains
+**intermediate** — pulled between both attractors. The trajectory oscillates or stays in a
+middle region.
+
+This is a trajectory-based measure of **representational ambiguity** — something no static
+attention view can show.`,sentence:"coref_ambiguous",head:7,layer:23,trails:!0,pinnedTokens:[4,0,2],showConvergence:!0,convergenceTokens:[4,0],convergenceLabel:"she → Sarah",convergenceTokens2:[4,2],convergenceLabel2:"she → Emily"},{id:"coref-control",title:"Case 2b: Disambiguated Control",body:`As a control, "Sarah called Emily after **Sarah** finished work" removes the ambiguity.
+The repeated mention should cluster tightly with its first occurrence from early layers.
+
+Compare the convergence curves: the unambiguous version shows faster, more stable convergence
+than the ambiguous pronoun case. This difference — trajectory shape, not just endpoint — is the
+kind of evidence our method uniquely provides.`,sentence:"coref_control_sarah",head:7,layer:23,trails:!0,pinnedTokens:[4,0],showConvergence:!0,convergenceTokens:[4,0],convergenceLabel:"Sarah₂ → Sarah₁"},{id:"winograd",title:"Case 3: Winograd Minimal Pair",body:`"The trophy does not fit in the suitcase because **it** is too large."
+vs. "...because **it** is too small."
+
+Same sentence, one word changed. In the "large" version, "it" should resolve toward "trophy."
+In the "small" version, toward "suitcase." The trajectories should **diverge** — same starting
+point, different endpoints.
+
+This is a minimal pair test of whether the model's attention structure reflects semantic
+reasoning, visible as trajectory divergence.`,sentence:"winograd_large",head:3,layer:23,trails:!0,pinnedTokens:[9,1,7]},{id:"garden-path",title:"Case 4: Syntactic Reorganization",body:`"The horse raced past the barn **fell** down." — a classic garden path.
+
+The reader (and the model) initially parses "raced" as the main verb. At "fell," the structure
+must be reanalyzed: "raced past the barn" is a reduced relative clause.
+
+Enable **diff mode** to see which layer produces the largest reorganization. The movement spike
+marks the layer where the model's representational structure shifts — a phase transition visible
+as sudden trajectory displacement.`,sentence:"garden_path",head:5,layer:12,trails:!0,diffMode:!0,pinnedTokens:[]},{id:"conclusion",title:"What This Method Reveals",body:`**Existing tools** (BertViz, attention heatmaps) show pairwise attention at individual layers.
+
+**Our method** provides a coordinated multi-view system:
+- **RadViz trajectories** — how tokens reorganize across layers
+- **Stacked attention bars** — precise per-layer attention distribution
+- **Head comparison grid** — 12 different organizational schemes at a glance
+
+Together these answer cross-layer questions that static views cannot:
+When does a pronoun align with its antecedent? Does ambiguity remain unresolved?
+Which layers reorganize the most?
+
+The trajectory is the unit of analysis, not the snapshot.`,sentence:"coreference",head:7,layer:23,trails:!0,pinnedTokens:[4,0,7,2]}];function O({curve:n,curve2:h,label:c,label2:d,nLayers:m,activeLayer:x}){const t={top:20,right:10,bottom:20,left:30},l=280-t.left-t.right,a=100-t.top-t.bottom,j=Math.max(...n,...h||[],.01),k=y=>y.map((p,u)=>{const C=t.left+u/(m-1)*l,r=t.top+(1-p/j)*a;return`${u===0?"M":"L"}${C},${r}`}).join(" ");return e.jsxs("svg",{width:280,height:100,className:"convergence-plot",children:[e.jsx("line",{x1:t.left,y1:t.top+a,x2:t.left+l,y2:t.top+a,stroke:"#30363d"}),e.jsx("line",{x1:t.left,y1:t.top,x2:t.left,y2:t.top+a,stroke:"#30363d"}),e.jsx("text",{x:280/2,y:100-2,textAnchor:"middle",fontSize:9,fill:"#484f58",children:"Layer"}),e.jsx("text",{x:4,y:t.top+a/2,fontSize:9,fill:"#484f58",transform:`rotate(-90, 4, ${t.top+a/2})`,children:"Distance"}),e.jsx("line",{x1:t.left+x/(m-1)*l,y1:t.top,x2:t.left+x/(m-1)*l,y2:t.top+a,stroke:"#58a6ff",strokeWidth:1,strokeDasharray:"3,3",opacity:.5}),e.jsx("path",{d:k(n),fill:"none",stroke:"#58a6ff",strokeWidth:2}),e.jsx("text",{x:t.left+l+2,y:t.top+(1-n[n.length-1]/j)*a,fontSize:9,fill:"#58a6ff",children:c}),h&&e.jsxs(e.Fragment,{children:[e.jsx("path",{d:k(h),fill:"none",stroke:"#f78166",strokeWidth:2}),e.jsx("text",{x:t.left+l+2,y:t.top+(1-h[h.length-1]/j)*a+12,fontSize:9,fill:"#f78166",children:d})]}),Array.from({length:m},(y,p)=>{const u=t.left+p/(m-1)*l;return e.jsxs("g",{children:[e.jsx("line",{x1:u,y1:t.top+a,x2:u,y2:t.top+a+3,stroke:"#30363d"}),p%3===0&&e.jsx("text",{x:u,y:t.top+a+12,textAnchor:"middle",fontSize:8,fill:"#484f58",children:p})]},p)})]})}function J({step:n,data:h,allPositions:c,tokenColors:d,anchors:m,hoveredToken:x,setHoveredToken:g,pinnedTokens:f,handleClickToken:t,handleDragAnchor:l}){const a=h.tokens,j=h.layers,k=j.length,y=Math.min(n.layer||0,k-1),p=Math.min(n.head||0,j[0].length-1),u=j[y][p],C=y>0&&c.length>0?c[y-1]:null,r=n.showConvergence&&n.convergenceTokens?z(c,n.convergenceTokens[0],n.convergenceTokens[1]):null,o=n.convergenceTokens2?z(c,n.convergenceTokens2[0],n.convergenceTokens2[1]):null;return e.jsxs("div",{className:"narrative-step",children:[e.jsxs("div",{className:"narrative-text",children:[e.jsx("h2",{children:n.title}),e.jsx("div",{className:"narrative-body",children:n.body.split(`
+
+`).map((s,i)=>e.jsx("p",{dangerouslySetInnerHTML:{__html:s.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\*(.*?)\*/g,"<em>$1</em>")}},i))}),r&&e.jsxs("div",{className:"convergence-section",children:[e.jsx("h4",{children:"Convergence curve"}),e.jsx(O,{curve:r,curve2:o,label:n.convergenceLabel,label2:n.convergenceLabel2,nLayers:k,activeLayer:y})]}),e.jsxs("div",{className:"step-meta",children:[e.jsxs("span",{className:"model-badge",children:["L",y," H",p]}),e.jsxs("span",{className:"sentence-text",children:['"',h.text,'"']})]})]}),e.jsxs("div",{className:"narrative-viz",children:[e.jsx($,{attn:u,tokens:a,anchors:m,size:400,tokenColors:d,hoveredToken:x,pinnedTokens:f,onHoverToken:g,onClickToken:t,onDragAnchor:l,showLabels:!0,showConnections:!0,interactive:!0,draggable:!0,diffMode:n.diffMode||!1,prevPositions:C,trails:n.trails?c:null,activeLayer:y}),n.showHeatmap&&e.jsx("div",{className:"narrative-heatmap",children:e.jsx(D,{attn:u,tokens:a,tokenColors:d,width:240,height:Math.max(280,a.length*30+50),hoveredToken:x,pinnedTokens:f,onHoverToken:g,onClickToken:t,label:`BertViz — L${y} H${p}`})})]})]})}function q(){const[n,h]=b.useState(null),[c,d]=b.useState({}),[m,x]=b.useState(null),[g,f]=b.useState({}),[t,l]=b.useState({}),[a,j]=b.useState(0),k=b.useRef([]);b.useEffect(()=>{H().then(r=>{h(r);const o=[...new Set(A.map(s=>s.sentence))];Promise.all(o.map(s=>_(s).then(i=>[s,i]))).then(s=>{const i={},v={},T={};for(const[w,S]of s)i[w]=S,v[w]=N(S.tokens.length);A.forEach((w,S)=>{T[S]=new Set(w.pinnedTokens||[])}),d(i),l(v),f(T)})})},[]),b.useEffect(()=>{const r=new IntersectionObserver(o=>{for(const s of o)if(s.isIntersecting){const i=parseInt(s.target.dataset.stepIdx,10);isNaN(i)||j(i)}},{threshold:.4});return k.current.forEach(o=>o&&r.observe(o)),()=>r.disconnect()},[Object.keys(c).length]);const y=b.useCallback(r=>o=>{f(s=>{const i={...s},v=new Set(s[r]||[]);return v.has(o)?v.delete(o):v.add(o),i[r]=v,i})},[]),p=b.useCallback(r=>(o,s,i)=>{l(v=>{const T={...v},w=[...v[r]];return w[o]={x:s,y:i},T[r]=w,T})},[]),{theme:u,toggle:C}=R();return!n||Object.keys(c).length===0?e.jsx("div",{style:{color:"var(--text-muted)",padding:40},children:"Loading narrative data..."}):e.jsxs("div",{className:"attention-explorer narrative-container","data-theme":u,children:[e.jsx("button",{className:"theme-toggle narrative-theme-toggle",onClick:C,title:u==="dark"?"Switch to light mode":"Switch to dark mode",children:u==="dark"?e.jsx(B,{size:16}):e.jsx(V,{size:16})}),e.jsxs("div",{className:"narrative-hero",children:[e.jsx("h1",{children:"Tracing Token Relationships Across Transformer Layers"}),e.jsx("p",{className:"subtitle",children:"How radial trajectory visualization reveals cross-layer dynamics that static attention views miss"}),e.jsx("p",{className:"hero-meta",children:"GPT-2 Small · 12 layers · 12 heads · Real attention data"})]}),A.map((r,o)=>{const s=c[r.sentence];if(!s)return null;const i=t[r.sentence]||N(s.tokens.length),v=Math.min(r.head||0,s.layers[0].length-1),T=W(s.layers,v,i,s.tokens.length),w=s.tokens.map((S,E)=>M[E%M.length]);return e.jsx("div",{ref:S=>k.current[o]=S,"data-step-idx":o,className:`narrative-step-wrapper ${o===a?"active":""}`,children:e.jsx(J,{step:r,data:s,allPositions:T,tokenColors:w,anchors:i,hoveredToken:m,setHoveredToken:x,pinnedTokens:g[o]||new Set,handleClickToken:y(o),handleDragAnchor:p(r.sentence)})},r.id)}),e.jsx("nav",{className:"narrative-toc",children:A.map((r,o)=>e.jsx("a",{href:"#",className:o===a?"active":"",onClick:s=>{var i;s.preventDefault(),(i=k.current[o])==null||i.scrollIntoView({behavior:"smooth",block:"center"})},children:r.title},r.id))})]})}I.createRoot(document.getElementById("root")).render(e.jsx(L.StrictMode,{children:e.jsx(P,{children:e.jsx(q,{})})}));
