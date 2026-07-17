@@ -1,0 +1,1 @@
+import{c as e,j as t,R as o}from"./delaunay-c724a961.js";import{A as r}from"./AttentionApp-bf2488b6.js";import"./attention-6af0b56e.js";import"./attentionUtils-faf7d9ef.js";import"./sun-490c2f30.js";e.createRoot(document.getElementById("root")).render(t.jsx(o.StrictMode,{children:t.jsx("div",{className:"attention-shell",children:t.jsx(r,{})})}));
